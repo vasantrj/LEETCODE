@@ -20,23 +20,31 @@ Approach:
    otherwise, return False.
 """
 
-
 class Solution:
     def canMakeSubsequence(self, s: str, t: str) -> bool:
         n, m = len(s), len(t)
-        pre = [0] * (n + 1)
+        INF = float('inf')
+        pre = [INF] * (n + 1)
+        pre[0] = 0
         j = 0
         for i in range(n):
-            if j < m and s[i] == t[j]:
+            while j < m and t[j] != s[i]:
                 j += 1
+            if j == m:
+                break
+            j += 1
             pre[i + 1] = j
-        suf = [0] * (n + 1)
-        j = 0
+        suf = [-INF] * (n + 1)
+        suf[n] = m
+        j = m - 1
         for i in range(n - 1, -1, -1):
-            if j < m and s[i] == t[m - 1 - j]:
-                j += 1
+            while j >= 0 and t[j] != s[i]:
+                j -= 1
+            if j < 0:
+                break
             suf[i] = j
-        for i in range(n + 1):
-            if pre[i] + suf[i] >= m - 1:
+            j -= 1
+        for i in range(n):
+            if pre[i] < suf[i + 1]:
                 return True
         return False
